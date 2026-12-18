@@ -1,4 +1,4 @@
-    # Base de datos de fútbol europeo (2008–2016)
+# Base de datos de fútbol europeo (2008–2016)
 
 Base de datos PostgreSQL de 8 tablas y más de 764.000 filas, construida a partir de datos crudos de Kaggle, con una aplicación web en Django para consultarla.
 
@@ -43,6 +43,8 @@ La aplicación tiene 3 consultas, todas en [`sql/04_consultas.sql`](sql/04_consu
 | Más partidos en una liga | Los 10 jugadores con más partidos en una liga | Subconsulta con `IN`, `GROUP BY`, `LIMIT` |
 
 ![Tabla de posiciones](docs/capturas/posiciones.png)
+
+![Partidos](docs/capturas/partidos.png)
 
 ## Validación contra la realidad
 
