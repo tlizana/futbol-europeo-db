@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>{{ titulo }}</title>
+  <style>
+    body { font-family: sans-serif; max-width: 900px; margin: 40px auto; padding: 0 16px; }
+    table { border-collapse: collapse; width: 100%; margin-top: 16px; }
+    th, td { border: 1px solid #ccc; padding: 6px 10px; text-align: left; }
+    th { background: #1b4f72; color: #fff; }
+    input { padding: 6px; margin-right: 8px; }
+    button { padding: 6px 14px; }
+  </style>
+</head>
+<body>
+  <p><a href="/">← Inicio</a></p>
+  <h1>{{ titulo }}</h1>
+  <form method="get">
+    {% for nombre, etiqueta, valor in campos %}
+      <label>{{ etiqueta }}: <input type="text" name="{{ nombre }}" value="{{ valor }}"></label>
+    {% endfor %}
+    <button type="submit">Buscar</button>
+  </form>
+  {% if buscado %}
+    {% if filas %}
+      <table>
+        <tr>{% for c in columnas %}<th>{{ c }}</th>{% endfor %}</tr>
+        {% for fila in filas %}
+          <tr>{% for v in fila %}<td>{{ v }}</td>{% endfor %}</tr>
+        {% endfor %}
+      </table>
+    {% else %}
+      <p>No hay resultados.</p>
+    {% endif %}
+  {% endif %}
+</body>
+</html>

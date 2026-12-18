@@ -1,0 +1,7 @@
+.env
+*.csv
+*.dump
+*.sqlite3
+venv/
+.venv/
+__pycache__/
