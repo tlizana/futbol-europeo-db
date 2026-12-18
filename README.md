@@ -1,10 +1,10 @@
-# Base de datos de fútbol europeo (2008–2016)
+    # Base de datos de fútbol europeo (2008–2016)
 
 Base de datos PostgreSQL de 8 tablas y más de 764.000 filas, construida a partir de datos crudos de Kaggle, con una aplicación web en Django para consultarla.
 
 Proyecto semestral del curso **CC3201 Bases de Datos** (Departamento de Ciencias de la Computación, Universidad de Chile), desarrollado entre agosto y noviembre de 2026 por un equipo de 4 personas y publicado en diciembre de 2026. Mis partes fueron la **limpieza y transformación de los datos** y la **aplicación web**.
 
-![Demo de la aplicación](docs/capturas/demo.gif)
+![Página de inicio](docs/capturas/jugador.png)
 
 ## Datos
 
@@ -85,14 +85,6 @@ La aplicación queda en http://localhost:8000.
 
 PostgreSQL · SQL · Python · Django · psycopg2 · SQLite · DBeaver · Linux
 
-## Autores
-
-Equipo "Formidables" (Grupo 23), CC3201 Bases de Datos, Universidad de Chile, 2026:
-
-- Tomás [Apellido]: limpieza y transformación de datos, aplicación web
-- [Nombre Apellido]: [su parte]
-- [Nombre Apellido]: [su parte]
-- [Nombre Apellido]: [su parte]
 
 ## Uso de IA
 
