@@ -4,7 +4,7 @@ Base de datos PostgreSQL de 8 tablas y más de 764.000 filas, construida a parti
 
 Proyecto semestral del curso **CC3201 Bases de Datos** (Departamento de Ciencias de la Computación, Universidad de Chile), desarrollado entre agosto y noviembre de 2026 por un equipo de 4 personas y publicado en diciembre de 2026. Mis partes fueron la **limpieza y transformación de los datos** y la **aplicación web**.
 
-!\[Página de inicio](docs/capturas/jugador.png)
+![Página de inicio](docs/capturas/jugador.png)
 
 ## Datos
 
@@ -14,27 +14,27 @@ Proyecto semestral del curso **CC3201 Bases de Datos** (Departamento de Ciencias
 
 ## Modelo
 
-!\[Diagrama entidad-relación](docs/diagrama\_er.png)
+![Diagrama entidad-relación](docs/diagrama_er.png)
 
 * Diseño entidad-relación traducido a un esquema relacional en **BCNF**, con la lista de dependencias funcionales de cada tabla.
 * `player\_attributes` y `team\_attributes` son entidades débiles: la fecha es parte de su llave, porque los atributos cambian con el tiempo.
 * `match` se relaciona dos veces con `team` (local y visita).
 * `alineacion` es una relación muchos a muchos entre jugadores y partidos, con la posición de cada jugador en la cancha.
 
-El esquema completo, con la vista y los índices, está en [`sql/01\_schema.sql`](sql/01_schema.sql).
+El esquema completo, con la vista y los índices, está en [`sql/01_schema.sql`](sql/01_schema.sql).
 
 ## Limpieza y transformación de datos
 
 Antes de cargar, revisamos la calidad de los datos con SQL sobre el SQLite original:
 
-* **Duplicados:** 835 pares (jugador, fecha) repetidos en `player\_attributes`. Por cada par se conservó el registro más reciente.
+* **Duplicados:** 835 pares (jugador, fecha) repetidos en `player_attributes`. Por cada par se conservó el registro más reciente.
 * **Tabla de partidos:** se redujo de unas 115 columnas a 9.
 * **Unpivot:** las 22 columnas de jugadores de cada partido (con sus coordenadas) se convirtieron en filas, uniendo 22 `SELECT` con `UNION ALL`. El resultado es la tabla `alineacion`, con 542.267 filas tras quitar 14 repetidas.
 * **Carga:** 8 archivos CSV cargados en PostgreSQL con `\\copy`, en orden de llaves foráneas: country, league, team, player, match, atributos y alineacion.
 
 ## Consultas
 
-La aplicación tiene 3 consultas, todas en [`sql/04\_consultas.sql`](sql/04_consultas.sql):
+La aplicación tiene 3 consultas, todas en [`sql/04_consultas.sql`](sql/04_consultas.sql):
 
 |Consulta|Qué responde|Técnicas SQL|
 |-|-|-|
@@ -42,9 +42,9 @@ La aplicación tiene 3 consultas, todas en [`sql/04\_consultas.sql`](sql/04_cons
 |Evolución de un jugador|Cómo cambió el rating de un jugador en el tiempo|Función de ventana `LAG` con `PARTITION BY`|
 |Más partidos en una liga|Los 10 jugadores con más partidos en una liga|Subconsulta con `IN`, `GROUP BY`, `LIMIT`|
 
-!\[Tabla de posiciones](docs/capturas/posiciones.png)
+![Tabla de posiciones](docs/capturas/posiciones.png)
 
-!\[Partidos](docs/capturas/partidos.png)
+![Partidos](docs/capturas/partidos.png)
 
 ## Validación contra la realidad
 
@@ -69,12 +69,12 @@ createdb futbol
 psql -d futbol -f sql/01\_schema.sql
 
 # 2. Cargar los CSV en orden de llaves foráneas (desde psql)
-\\copy country FROM 'country.csv' CSV HEADER
+\copy country FROM 'country.csv' CSV HEADER
 # ... league, team, player, match, player\_attributes, team\_attributes, alineacion
 
 # 3. Correr la aplicación
 python -m venv venv
-venv\\Scripts\\activate          # en Linux o macOS: source venv/bin/activate
+venv\Scripts\activate          # en Linux o macOS: source venv/bin/activate
 pip install -r requirements.txt
 # Definir las variables de .env.example (DB\_NAME, DB\_USER, DB\_PASSWORD, ...)
 cd app
